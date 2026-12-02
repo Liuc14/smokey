@@ -275,8 +275,8 @@ void clawIntake(int speed) {
 //Auto claw section
 bool autoClaw = false;
 bool slowClamp = false;
-double clawDistanceRegular = 125.5;
-double clawDistance = 125.5;
+double clawDistanceRegular =80;
+double clawDistance = 80;
 void autoClamp() { 
     while (true) {
         if (autoClaw) {
@@ -320,8 +320,10 @@ togglePiston.set_value(false);
 
 liftTarget = 40000;
 
-turnToPoint(50, 24, 550, {.forwards = false});
+turnToAngle(180, 575);
 waitd;
+resetLeft();
+resetBack();
 
 moveToPoint(50, 24, 700, {.forwards = false, .maxSpeed = 70});
 waitd;
@@ -411,9 +413,10 @@ togglePiston.set_value(false);
 
 liftTarget = 30000;
 
-turnToPoint(50, 24, 500, {.forwards = false, .minSpeed =5, .earlyExitRange =5});
+turnToAngle(180, 575);
 waitd;
-
+resetLeft();
+resetBack();
 moveToPoint(50, 24, 700, {.forwards = false, .maxSpeed = 80});
 waitd;
 
@@ -490,10 +493,12 @@ togglePiston.set_value(false);
 
 liftTarget = 30000;
 
-turnToPoint(50, 24, 500, {.forwards = false, .minSpeed =5, .earlyExitRange =5});
+turnToAngle(180, 575);
 waitd;
+resetLeft();
+resetBack();
 
-moveToPoint(50, 24, 700, {.forwards = false, .maxSpeed = 80});
+moveToPoint(50, 24, 700, {.forwards = false, .maxSpeed = 90});
 waitd;
 
 turnToAngle(180, 550);
@@ -502,8 +507,7 @@ pros::delay(300);
 Claw.open();
 pros::delay(200);
 waitd;
-resetLeft();
-resetBack();
+
 
 
 moveToPoint(50, 7, 825);
@@ -825,72 +829,252 @@ void CloseElim() {
 }
 void FarSplitLane() {
     setPose(2, 56, 0);
-  
+  clawDistance = 80;
   resetFront();
-  resetLeft();
   togglePiston.set_value(true);
   pros::delay(300);
-  moveToPoint(chassis.getPose().x, 52.25, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
+  moveToPoint(chassis.getPose().x, 51, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
   waitd;
   togglePiston.set_value(false);
+  resetRight();
+
+ 
+turnToAngle(270, 700, {.direction = AngularDirection::CCW_COUNTERCLOCKWISE});
+waitd;
+
+resetRight();
+resetBack();
 liftTarget = 30000;
-  turnToPoint(24, 49.5, 750, {.forwards = false, .minSpeed = 10, .earlyExitRange= 10});
+moveToPoint(16, 47, 700, {.forwards =false, .maxSpeed = 70});
   waitd;
-
-  moveToPoint(24, 49.5, 700, {.forwards =false, .maxSpeed = 70});
-  waitd;
-liftTarget = 0;
-pros::delay(250);
-Claw.open();
-pros::delay(150);
-
-moveToPoint(10, 51, 800);
-waitd;
-liftTarget =0;
-turnToPoint(27, 23, 500, {.forwards = false});
-waitd;
-
-moveToPoint(27, 23, 900, {.forwards = false, .maxSpeed = 60});
-chassis.waitUntil(17);
-Claw.close();
-pros::delay(100);
+turnToAngle(-90, 600);
 liftTarget = 12500;
+pros::delay(350);
+Claw.open();
+pros::delay(200);
+waitd;
+resetRight();
+resetBack();
+
+
+moveToPoint(6, 47, 800);
+waitd;
+liftTarget =5000;
+turnToPoint(22, 19, 500, {.forwards = false});
+waitd;
+autoClaw =true;
+
+moveToPoint(22, 19, 900, {.forwards = false, .maxSpeed = 70});
 waitd;
 
-turnToPoint(26, 48, 750, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 5, .earlyExitRange = 10});
+turnToPoint(22, 46, 750, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 5, .earlyExitRange = 10});
 waitd;
 liftTarget = 50000;
-moveToPoint(26, 48, 900, {.forwards = false, .maxSpeed = 80});
+moveToPoint(22, 46, 900, {.forwards = false, .maxSpeed = 80});
 waitd;
 
 liftTarget = 25000;
 pros::delay(400);
 Claw.open();
 pros::delay(200);
-liftTarget = 0;
+liftTarget =5000;
 
 
-moveToPoint(27, 36, 850, {.maxSpeed = 90});
+moveToPoint(22, 38, 850, {.maxSpeed = 90});
 waitd;
 
-turnToPoint(48.25, 53, 550, {.forwards = false});
+turnToPoint(46, 51.5, 550, {.forwards = false});
+waitd;
+autoClaw = true;
+moveToPoint(46, 51.5, 1250, {.forwards =false, .maxSpeed = 70});
+
 waitd;
 
-moveToPoint(48.25, 53, 1250, {.forwards =false, .maxSpeed = 65});
-chassis.waitUntil(17);
+moveToPoint(22, 34, 1000, {.maxSpeed =110});
+waitd;
+
+turnToPoint(-27, 52.5, 800, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 10, .earlyExitRange = 15});
+liftTarget = 60000;
+waitd;
+
+moveToPoint(-27, 52.5, 2400, {.forwards = false, .maxSpeed = 70});
+waitd;
+
+liftTarget = 32500;
+pros::delay(500);
+Claw.open();
+pros::delay(200);
+
+   
+}
+
+void FarSplitWall() {
+      setPose(2, 56, 0);
+  clawDistance = 80;
+  resetFront();
+  togglePiston.set_value(true);
+  pros::delay(300);
+  moveToPoint(chassis.getPose().x, 51, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
+  waitd;
+  togglePiston.set_value(false);
+  resetRight();
+
+ 
+turnToAngle(270, 650, {.direction = AngularDirection::CCW_COUNTERCLOCKWISE});
+waitd;
+
+resetRight();
+resetBack();
+liftTarget = 30000;
+moveToPoint(16, 47, 700, {.forwards =false, .maxSpeed = 70});
+  waitd;
+turnToAngle(-90, 600);
+liftTarget = 12500;
+pros::delay(350);
+Claw.open();
+pros::delay(200);
+waitd;
+
+
+
+moveToPoint(5, 47, 800);
+waitd;
+liftTarget =0;
+turnToPoint(13, 57, 500, {.forwards = false});
+waitd;
+
+moveToPoint(13, 57, 800, {.forwards = false});
+waitd;
+
+
+chassis.arcade(-60, -24);
+pros::delay(600);
 Claw.close();
 pros::delay(100);
+liftTarget = 45000;
+
+turnToPoint(2, 51, 600);
+waitd;
+
+moveToPoint(2, 51, 800);
+waitd;
+
+
+
+
+
+turnToPoint(16, 47, 500, {.forwards = false});
+
+waitd;
+
+moveToPoint(16, 47, 700, {.forwards =false, .maxSpeed =70});
+waitd;
+
+turnToPoint(-19, 54, 600);
+liftTarget =15000;
+pros::delay(300);
+Claw.open();
+pros::delay(200);
+waitd;
+moveToPoint(-19,54, 1000, {.maxSpeed = 110});
+waitd;
+liftTarget = 0;
+turnToAngle(123, 800, {.direction = lemlib::AngularDirection::CW_CLOCKWISE});
+waitd;
+
+
+chassis.arcade(-60, 23);
+pros::delay(600);
+Claw.close();
+pros::delay(100);
+liftTarget = 65000;
+
+turnToPoint(-4, 48, 700);
+waitd;
+
+moveToPoint(-4, 48, 8000);
+waitd;
+
+turnToPoint(-24, 48, 500, {.forwards =false});
+waitd;
+
+moveToPoint(-24, 48, 800, {.forwards = false, .maxSpeed = 70});
+waitd;
+
+liftTarget = 32500;
+pros::delay(400);
+Claw.open();
+
+
+
+
+};
+void FarElim() {
+      setPose(2, 56, 0);
+  clawDistance = 80;
+  resetFront();
+  togglePiston.set_value(true);
+  pros::delay(300);
+  moveToPoint(chassis.getPose().x, 51, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
+  waitd;
+  togglePiston.set_value(false);
+  resetRight();
+liftTarget = 30000;
+ 
+turnToAngle(270, 700, {.direction = AngularDirection::CCW_COUNTERCLOCKWISE});
+waitd;
+
+
+moveToPoint(16, 47, 700, {.forwards =false, .maxSpeed = 70});
+  waitd;
+turnToAngle(-90, 600);
 liftTarget = 12500;
+pros::delay(350);
+Claw.open();
+pros::delay(200);
+waitd;
+resetRight();
+resetBack();
+
+
+moveToPoint(6, 47, 800);
+waitd;
+liftTarget =5000;
+turnToPoint(22, 19, 500, {.forwards = false});
+waitd;
+autoClaw =true;
+
+moveToPoint(22, 19, 900, {.forwards = false, .maxSpeed = 70});
 waitd;
 
-moveToPoint(26, 26.5,1000);
+turnToPoint(23, 46, 750, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 5, .earlyExitRange = 10});
+waitd;
+liftTarget = 50000;
+moveToPoint(23, 46, 900, {.forwards = false, .maxSpeed = 80});
 waitd;
 
-turnToPoint(-30, 59.5, 800, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 10, .earlyExitRange = 15});
-liftTarget = 80000;
+liftTarget = 25000;
+pros::delay(400);
+Claw.open();
+pros::delay(200);
+liftTarget =5000;
+
+
+moveToPoint(23, 38, 850, {.maxSpeed = 90});
 waitd;
 
-moveToPoint(-30, 59.5, 2400, {.forwards = false, .maxSpeed = 50});
+turnToPoint(46, 51.5, 550, {.forwards = false});
+waitd;
+autoClaw = true;
+moveToPoint(46, 51.5, 1250, {.forwards =false, .maxSpeed = 70});
+
+waitd;
+
+turnToPoint(27, 52.5, 800, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 10, .earlyExitRange = 15});
+liftTarget = 60000;
+waitd;
+
+moveToPoint(27, 52.5, 2400, {.forwards = false, .maxSpeed = 50});
 waitd;
 
 liftTarget = 40000;
@@ -899,178 +1083,6 @@ Claw.open();
 pros::delay(200);
 liftTarget = 0;
    
-}
-
-void FarSplitWall() {
-    setPose(2,56,0);
-    resetFront();
-  resetLeft();
-  togglePiston.set_value(true);
-  pros::delay(300);
-  moveToPoint(chassis.getPose().x, 52.5, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
-  waitd;
-  togglePiston.set_value(false);
-liftTarget = 30000;
-  turnToPoint(24, 49.5, 750, {.forwards = false, .minSpeed = 10, .earlyExitRange= 10});
-  waitd;
-
-  moveToPoint(24, 49.5, 700, {.forwards =false, .maxSpeed = 70});
-  waitd;
-liftTarget = 0;
-pros::delay(250);
-Claw.open();
-pros::delay(150);
-
-moveToPoint(10, 51, 800);
-waitd;
-liftTarget =0;
-
-turnToPoint(23, 65, 450, {.forwards = false});
-waitd;
-
-moveToPoint(23, 65, 1000, {.forwards =false, .maxSpeed = 50});
-waitd;
-
-chassis.arcade(-100, -20);
-pros::delay(400);
-
-Claw.close();
-chassis.arcade(0,0);
-liftTarget = 45000;
-
-chassis.turnToPoint(4, 54, 600, {.minSpeed =40});
-waitd;
-
-moveToPoint(4,54, 650);
-waitd;
-
-turnToPoint(24, 50, 400, {.forwards =false});
-waitd;
-moveToPoint(24, 50, 700, {.forwards = false, .maxSpeed = 70});
-waitd;
-liftTarget = 30000;
-pros::delay(200);
-Claw.open();
-pros::delay(200);
-
-turnToAngle(270, 700);
-liftTarget =80000;
-waitd;
-pros::delay(200);
-resetRight();
-resetBack();
-liftTarget = 0;
-
-moveToPoint(-11, 50, 1500, {.maxSpeed = 100});   
-waitd;
-liftTarget=0;
-
-turnToPoint(-21, 59, 600, {.forwards = false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE});
-waitd;
-
-moveToPoint(-21, 59, 1250, {.forwards = false, .maxSpeed = 60});
-waitd;
-
-chassis.arcade(-100, 20);
-pros::delay(600);
-
-Claw.close();
-chassis.arcade(0,0);
-liftTarget = 50000;
-
-chassis.turnToPoint(0, 54, 700, {.minSpeed =20});
-waitd;
-
-moveToPoint(0,54, 1000);
-waitd;
-
-turnToPoint(-24, 51, 400, {.forwards =false});
-waitd;
-moveToPoint(-24, 51, 600, {.forwards = false});
-waitd;
-liftTarget = 0;
-pros::delay(200);
-Claw.open();
-pros::delay(200);
-
-
-};
-void FarElim() {
-     setPose(2, 56, 0);
-  
-  resetFront();
-  resetLeft();
-  togglePiston.set_value(true);
-  pros::delay(300);
-  moveToPoint(chassis.getPose().x, 53, 1000, {.forwards = false, .minSpeed = 5, .earlyExitRange = 2});
-  waitd;
-  togglePiston.set_value(false);
-liftTarget = 30000;
-  turnToPoint(24, 49, 750, {.forwards = false, .minSpeed = 10, .earlyExitRange= 10});
-  waitd;
-
-  moveToPoint(24, 49, 700, {.forwards =false, .maxSpeed = 70});
-  waitd;
-liftTarget = 0;
-pros::delay(250);
-Claw.open();
-pros::delay(150);
-
-moveToPoint(11, 51, 800);
-waitd;
-liftTarget =0;
-turnToPoint(26, 25.5, 500, {.forwards = false});
-waitd;
-
-moveToPoint(26, 25.5, 900, {.forwards = false, .maxSpeed = 60});
-chassis.waitUntil(15.75);
-Claw.close();
-pros::delay(100);
-liftTarget = 12500;
-waitd;
-
-turnToPoint(26, 48, 750, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 5, .earlyExitRange = 10});
-waitd;
-liftTarget = 50000;
-moveToPoint(26, 48, 900, {.forwards = false, .maxSpeed = 80});
-waitd;
-
-liftTarget = 25000;
-pros::delay(400);
-Claw.open();
-pros::delay(200);
-liftTarget = 0;
-
-
-moveToPoint(27, 36, 850, {.maxSpeed = 90});
-waitd;
-
-turnToPoint(48, 51, 550, {.forwards = false});
-waitd;
-
-moveToPoint(48, 51, 1250, {.forwards =false, .maxSpeed = 65});
-chassis.waitUntil(17);
-Claw.close();
-pros::delay(100);
-liftTarget = 12500;
-waitd;
-
-turnToPoint(24, 54, 800, {.forwards =false, .direction = AngularDirection::CCW_COUNTERCLOCKWISE, .minSpeed = 10, .earlyExitRange = 15});
-liftTarget = 80000;
-waitd;
-
-moveToPoint(24, 54, 900, {.forwards = false, .maxSpeed = 50});
-waitd;
-
-liftTarget = 55000;
-pros::delay(600);
-Claw.open();
-pros::delay(200);
-
-
-
-
-
 
 
 
@@ -2053,7 +2065,7 @@ const char* autonomousNames[] = {
 };
 
 //int determines which auton is ran.
-int selectedAuton =0;
+int selectedAuton =2;
 
 //case function which runs different autonomous routines based off the value of selectedAuton
 void chooseAuton() {
